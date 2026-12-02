@@ -1,8 +1,8 @@
 # Apakah semua air sama?
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a)
-[![prize $2](https://img.shields.io/badge/prize-%242-brightgreen)](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a)
-[![entry free](https://img.shields.io/badge/entry-free-lightgrey)](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a)
+[![make.fun · u-coral-stork-91-apakah-semua-air-sama-09b3382a](https://make.fun/badge/u-coral-stork-91-apakah-semua-air-sama-09b3382a.svg)](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a?utm_source=github&utm_medium=readme&utm_campaign=u-coral-stork-91-apakah-semua-air-sama-09b3382a)
+[![rank](https://make.fun/badge/u-coral-stork-91-apakah-semua-air-sama-09b3382a/Mitselwixel/apakah-air-sama/rank.svg)](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-coral-stork-91-apakah-semua-air-sama-09b3382a)
+[![reward](https://make.fun/badge/u-coral-stork-91-apakah-semua-air-sama-09b3382a/Mitselwixel/apakah-air-sama/reward.svg)](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a?utm_source=github&utm_medium=readme&utm_campaign=u-coral-stork-91-apakah-semua-air-sama-09b3382a)
 
 Entry for the make.fun bounty
 [Apakah semua air sama?](https://make.fun/bounty/u-coral-stork-91-apakah-semua-air-sama-09b3382a)
