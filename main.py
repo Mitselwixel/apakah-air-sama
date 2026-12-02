@@ -1,55 +1,45 @@
 #!/usr/bin/env python3
-"""Apakah semua air sama? — make.fun entry (program/v1, text).
+"""Apakah semua air sama? — make.fun entry (program/v1).
 
-Writes one line answering whether all water is the same, and why,
-to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
-Stdlib only, deterministic.
+Writes one line of Indonesian text to /output/entry.txt.
+Deterministic, Python 3 standard library only.
 """
 
 import os
 import sys
 
-LINE = "Tidak \u2014 air hujan jatuh gratis, air sumur naik pakai timba, air botol mahal karena iklan, dan air mata naik sendiri saat hatimu bocor."
+LINE = "Tidak — yang satu turun dari langit, yang satu mahal cuma karena botolnya, dan yang satu asin karena diam-diam menyimpan semua rahasiamu."
 
 
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    out_path = os.path.join(out_dir, "entry.txt")
+    path = os.path.join(out_dir, "entry.txt")
 
-    # Self-checks (gate: /output/entry.txt is UTF-8 text of 1-140 chars,
-    # not only white space; the line must be a single line).
-    text = LINE
-    if not (1 <= len(text) <= 140):
-        print(f"FAIL: length {len(text)} not in 1..140", file=sys.stderr)
+    # Self-checks (gate: /output/entry.txt, UTF-8, 1-140 chars, not only
+    # whitespace, single line, no trailing whitespace).
+    if not 1 <= len(LINE) <= 140:
+        print(f"self-check failed: line is {len(LINE)} chars, must be 1-140",
+              file=sys.stderr)
         return 1
-    if text != text.strip():
-        print("FAIL: leading/trailing whitespace", file=sys.stderr)
+    if LINE != LINE.strip():
+        print("self-check failed: leading/trailing whitespace", file=sys.stderr)
         return 1
-    if "\n" in text or "\r" in text:
-        print("FAIL: line contains a newline", file=sys.stderr)
-        return 1
-    if not text.strip():
-        print("FAIL: line is only whitespace", file=sys.stderr)
-        return 1
-    if text.endswith(" "):
-        print("FAIL: trailing whitespace", file=sys.stderr)
+    if "\n" in LINE or "\r" in LINE:
+        print("self-check failed: line must be a single line", file=sys.stderr)
         return 1
 
     os.makedirs(out_dir, exist_ok=True)
-    data = (text + "\n").encode("utf-8")
-    with open(out_path, "wb") as f:
-        f.write(data)
-    # chmod ONLY the file we wrote, never the output directory itself.
-    os.chmod(out_path, 0o644)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
+    os.chmod(path, 0o644)
 
-    # Read back and compare byte-identical.
-    with open(out_path, "rb") as f:
-        written = f.read()
-    if written != data:
-        print("FAIL: read-back differs from written bytes", file=sys.stderr)
+    # Read back and verify byte-identical content.
+    with open(path, "rb") as f:
+        raw = f.read()
+    if raw != (LINE + "\n").encode("utf-8"):
+        print("self-check failed: entry.txt does not match LINE", file=sys.stderr)
         return 1
-
-    print(f"OK: wrote {len(text)} chars to {out_path}")
+    print(f"wrote {path} ({len(LINE)} chars)")
     return 0
 
 
